@@ -9,7 +9,7 @@ End-to-end mobile test automation framework built with **Appium**, **UIAutomator
 
 ## Live Execution Demo
 
-<!-- Drag and drop video_github_demo.mp4 right below this line when editing README.md on GitHub -->
+https://github.com/MuhamadReflyAfrizal/appium-android-pom-portfolio/raw/main/demo/video_github_demo.mp4
 
 ## Key Highlights
 

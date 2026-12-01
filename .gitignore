@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 apps/*.apk
 *.mp4
+!demo/video_github_demo.mp4
