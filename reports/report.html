@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+
+<title>Mobile QA Automation Report</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0b1120; color: #e2e8f0; padding: 14px 16px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+.title { font-size: 15px; font-weight: 700; color: #f8fafc; }
+.sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+.status-pill { display: inline-flex; align-items: center; gap: 6px; background: #1e293b; border: 1px solid #334155; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #cbd5e1; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-run { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+.dot-done { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+.dot-fail { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.card { background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 8px 10px; }
+.card-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; color: #94a3b8; }
+.card-val { font-size: 18px; font-weight: 700; margin-top: 2px; }
+.c-total { color: #38bdf8; } .c-pass { color: #4ade80; } .c-fail { color: #f87171; } .c-rate { color: #c084fc; }
+.prog-wrap { background: #1e293b; border-radius: 999px; height: 6px; overflow: hidden; margin-bottom: 12px; }
+.prog-bar { height: 100%; width: 100%; background: #22c55e; }
+table { width: 100%; border-collapse: collapse; background: #111827; border: 1px solid #1f2937; border-radius: 8px; overflow: hidden; }
+th { background: #1e293b; color: #94a3b8; font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; padding: 7px 10px; text-align: left; }
+td { border-top: 1px solid #1f2937; padding: 7px 10px; font-size: 12px; vertical-align: middle; }
+.idx { color: #64748b; width: 28px; font-weight: 600; }
+.t-name { font-weight: 600; color: #f1f5f9; }
+.t-suite { font-size: 10px; color: #64748b; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+.badge-pass { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+.badge-fail { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+.dur { color: #94a3b8; text-align: right; }
+.empty { text-align: center; color: #64748b; padding: 16px; font-style: italic; }
+</style>
+</head>
+<body>
+<div class='topbar'>
+  <div>
+    <div class='title'>Appium Mobile QA Dashboard</div>
+    <div class='sub'>Device: Vivo Y30i (Android 12) &bull; UIAutomator2 &bull; Updated 22:29:29</div>
+  </div>
+  <div class='status-pill'><span class='dot dot-done'></span>COMPLETED (3/3 PASSED)</div>
+</div>
+<div class='grid'>
+  <div class='card'><div class='card-lbl'>Progress</div><div class='card-val c-total'>3/3</div></div>
+  <div class='card'><div class='card-lbl'>Passed</div><div class='card-val c-pass'>3</div></div>
+  <div class='card'><div class='card-lbl'>Failed</div><div class='card-val c-fail'>0</div></div>
+  <div class='card'><div class='card-lbl'>Pass Rate</div><div class='card-val c-rate'>100%</div></div>
+</div>
+<div class='prog-wrap'><div class='prog-bar'></div></div>
+<table>
+  <thead><tr><th>#</th><th>Test Case</th><th>Status</th><th style='text-align:right'>Time</th></tr></thead>
+  <tbody><tr><td class='idx'>1</td><td><div class='t-name'>test_valid_login_redirects_to_catalog</div><div class='t-suite'>tests/test_demo_login.py</div></td><td><span class='pill badge-pass'>&#10003; PASSED</span></td><td class='dur'>10.11s</td></tr><tr><td class='idx'>2</td><td><div class='t-name'>test_locked_out_user_shows_error_message</div><div class='t-suite'>tests/test_demo_login.py</div></td><td><span class='pill badge-pass'>&#10003; PASSED</span></td><td class='dur'>11.28s</td></tr><tr><td class='idx'>3</td><td><div class='t-name'>test_add_product_to_cart_updates_badge</div><div class='t-suite'>tests/test_demo_login.py</div></td><td><span class='pill badge-pass'>&#10003; PASSED</span></td><td class='dur'>6.15s</td></tr></tbody>
+</table>
+</body>
+</html>
