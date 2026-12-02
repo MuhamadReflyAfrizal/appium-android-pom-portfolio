@@ -1,39 +1,59 @@
-from pathlib import Path
-from appium.webdriver.webdriver import WebDriver
-from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.actions.action_builder import ActionBuilder
+from selenium.webdriver.common.actions.pointer_input import PointerInput
+from selenium.webdriver.common.actions import interaction
 
 
 class BasePage:
-    def __init__(self, driver: WebDriver, timeout: int = 10) -> None:
+    def __init__(self, driver, timeout: int = 12):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
 
-    def wait_for_visible(self, locator: tuple[str, str]):
-        return self.wait.until(EC.visibility_of_element_located(locator))
+    def hide_keyboard_safe(self):
+        try:
+            self.driver.hide_keyboard()
+        except Exception:
+            pass
 
-    def click(self, locator: tuple[str, str]) -> None:
+    def click(self, locator):
+        self.hide_keyboard_safe()
         element = self.wait.until(EC.element_to_be_clickable(locator))
         element.click()
 
-    def type_text(self, locator: tuple[str, str], text: str, clear_first: bool = True) -> None:
-        element = self.wait_for_visible(locator)
-        if clear_first:
-            element.clear()
+    def send_keys(self, locator, text: str):
+        element = self.wait.until(EC.visibility_of_element_located(locator))
+        element.clear()
         element.send_keys(text)
+        self.hide_keyboard_safe()
 
-    def get_text(self, locator: tuple[str, str]) -> str:
-        return self.wait_for_visible(locator).text
+    def get_text(self, locator) -> str:
+        element = self.wait.until(EC.visibility_of_element_located(locator))
+        return element.text
 
-    def is_displayed(self, locator: tuple[str, str]) -> bool:
+    def is_visible(self, locator) -> bool:
         try:
-            return self.wait_for_visible(locator).is_displayed()
-        except Exception:
+            self.wait.until(EC.visibility_of_element_located(locator))
+            return True
+        except TimeoutException:
             return False
 
-    def take_screenshot(self, filename: str) -> Path:
-        reports_dir = Path("reports/screenshots")
-        reports_dir.mkdir(parents=True, exist_ok=True)
-        filepath = reports_dir / filename
-        self.driver.save_screenshot(str(filepath))
-        return filepath
+    def is_displayed(self, locator) -> bool:
+        return self.is_visible(locator)
+
+    def scroll_down(self):
+        self.hide_keyboard_safe()
+        size = self.driver.get_window_size()
+        start_x = size["width"] // 2
+        start_y = int(size["height"] * 0.72)
+        end_y = int(size["height"] * 0.25)
+
+        finger = PointerInput(interaction.POINTER_TOUCH, "finger")
+        actions = ActionBuilder(self.driver, mouse=finger)
+        actions.pointer_action.move_to_location(start_x, start_y)
+        actions.pointer_action.pointer_down()
+        actions.pointer_action.pause(0.05)
+        actions.pointer_action.move_to_location(start_x, end_y)
+        actions.pointer_action.release()
+        actions.perform()
